@@ -35,7 +35,7 @@ export default function Navbar() {
 
             <div className="flex flex-col leading-none">
               <span
-                className={`text-base font-bold tracking-wide text-white sm:text-lg ${
+                className={`text-base font-bold tracking-widest text-white sm:text-lg ${
                   language === "hi" ? "font-hindi" : "font-brand"
                 }`}
               >
@@ -67,7 +67,9 @@ export default function Navbar() {
                   }
                 }}
                 className={`text-xs font-medium tracking-[0.16em] text-zinc-400 uppercase transition-colors hover:text-white ${
-                  language === "hi" ? "font-hindi tracking-normal text-sm" : "font-sans"
+                  language === "hi"
+                    ? "font-hindi tracking-normal text-sm"
+                    : "font-sans"
                 }`}
               >
                 {link.label}
