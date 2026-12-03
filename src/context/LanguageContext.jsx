@@ -57,7 +57,6 @@ const TRANSLATIONS = {
         "Customer Consultation & Sales Lounge",
         "Mahindra Excellence & Trophy Gallery",
       ],
-      hoverUpload: "Click to Add / Replace Photo",
     },
     showroomSection: {
       eyebrow: "PATERI • PANNA ROAD • SATNA",
@@ -132,7 +131,6 @@ const TRANSLATIONS = {
         "ग्राहक परामर्श एवं सेल्स हॉल",
         "महिंद्रा सम्मान एवं पुरस्कार गैलरी",
       ],
-      hoverUpload: "फ़ोटो जोड़ने / बदलने के लिए क्लिक करें",
     },
     showroomSection: {
       eyebrow: "पतेरी • पन्ना रोड • सतना",

@@ -1,126 +1,58 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ImagePlus, MapPin, ShieldCheck, Star, Wrench, X } from "lucide-react";
+import Image from "next/image";
+import { MapPin, ShieldCheck, Star, Wrench } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const METRIC_ICONS = [Star, Wrench, MapPin];
 
+const SHOWROOM_PHOTOS = [
+  "/images/showroom/showroom-2.jpg",
+  "/images/showroom/showroom-1.jpg",
+  "/images/showroom/showroom-3.jpg",
+  "/images/showroom/showroom-4.jpg",
+];
+
 /**
- * Interactive widescreen showroom photo frame with horizontal inner parallax,
- * click-to-upload local image preview, and quick reset button.
+ * Pure widescreen showroom photo frame with horizontal inner parallax and bottom caption.
  */
 function ShowroomPhotoFrame({
   index,
   label,
-  hoverLabel,
-  previewUrl,
+  imageSrc,
   isHighlighted,
-  onSelectFile,
-  onClear,
   frameRef,
   innerParallaxRef,
 }) {
-  const inputRef = useRef(null);
   const frameNumber = String(index + 1).padStart(2, "0");
-
-  const handleFileChange = (event) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      onSelectFile(index, file);
-    }
-    event.target.value = "";
-  };
 
   return (
     <div
       ref={frameRef}
-      onClick={() => inputRef.current?.click()}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          inputRef.current?.click();
-        }
-      }}
-      role="button"
-      tabIndex={0}
-      aria-label={`${label} — ${hoverLabel}`}
-      className={`group relative aspect-[16/10] w-[84vw] shrink-0 cursor-pointer overflow-hidden rounded-2xl border bg-[#121215]/92 transition-colors duration-300 will-change-transform sm:w-[68vw] md:w-[54vw] lg:w-[46vw] max-w-[660px] ${
+      className={`group relative aspect-[16/10] w-[84vw] shrink-0 overflow-hidden rounded-2xl border bg-[#121215]/92 transition-colors duration-300 will-change-transform sm:w-[68vw] md:w-[54vw] lg:w-[46vw] max-w-[660px] ${
         isHighlighted
           ? "border-[#E31837]/65 shadow-[0_24px_60px_rgba(0,0,0,0.75),0_0_28px_rgba(227,24,55,0.16)]"
-          : "border-white/10 border-t-white/20 hover:border-[#E31837]/50"
+          : "border-white/10 border-t-white/20"
       }`}
     >
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/*"
-        onChange={handleFileChange}
-        className="hidden"
-      />
-
-      {/* Horizontal parallax inner layer */}
+      {/* Horizontal parallax inner image layer */}
       <div
         ref={innerParallaxRef}
-        className="relative h-full w-full will-change-transform"
+        className="relative h-full w-[108%] -translate-x-[4%] will-change-transform"
       >
-        {previewUrl ? (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={previewUrl}
-              alt={label}
-              className="h-full w-[108%] max-w-none -translate-x-[4%] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
-            />
-          </>
-        ) : (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 40%, rgba(255,255,255,0.045) 0%, transparent 65%)",
-            }}
-          >
-            {/* Architectural drafting corner marks */}
-            <span className="absolute left-5 top-5 h-4 w-4 border-l border-t border-white/15" />
-            <span className="absolute right-5 top-5 h-4 w-4 border-r border-t border-white/15" />
-
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-400 transition-colors duration-300 group-hover:border-[#E31837]/50 group-hover:text-white">
-              <ImagePlus className="h-5 w-5" />
-            </div>
-            <span className="mt-3 font-sans text-xs font-medium tracking-wide text-zinc-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-              {hoverLabel}
-            </span>
-          </div>
-        )}
+        <Image
+          src={imageSrc}
+          alt={label}
+          fill
+          quality={90}
+          sizes="(max-width: 768px) 84vw, (max-width: 1024px) 68vw, 660px"
+          className="select-none object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
+        />
       </div>
-
-      {/* Reset photo button when uploaded */}
-      {previewUrl && (
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onClear(index);
-          }}
-          aria-label={`Remove ${label} photo`}
-          className="absolute right-4 top-4 z-20 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-black/75 text-zinc-200 backdrop-blur-md transition-colors hover:border-[#E31837] hover:bg-[#E31837] hover:text-white"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      )}
-
-      {/* Hover action prompt when photo is loaded */}
-      {previewUrl && (
-        <div className="pointer-events-none absolute left-4 top-4 z-10 rounded-md border border-white/10 bg-black/70 px-3 py-1 font-sans text-[10.5px] font-medium text-zinc-200 opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
-          {hoverLabel}
-        </div>
-      )}
 
       {/* Bottom Frame Caption & Index */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 border-t border-white/[0.06] bg-black/45 px-5 py-3.5 backdrop-blur-md">
@@ -135,16 +67,9 @@ function ShowroomPhotoFrame({
   );
 }
 
-const DEFAULT_SHOWROOM_PHOTOS = [
-  "/images/showroom/showroom-2.jpg",
-  "/images/showroom/showroom-1.jpg",
-  "/images/showroom/showroom-3.jpg",
-  "/images/showroom/showroom-4.jpg",
-];
-
 /**
  * Section 04 Layer: Materializes on the exact stationary 100vh stage after Section 03
- * disintegrates, then glides horizontally right-to-left across 4 interactive gallery frames.
+ * disintegrates, then glides horizontally right-to-left across 4 showroom gallery frames.
  */
 export default function AboutShowroom({
   sectionRef,
@@ -157,44 +82,6 @@ export default function AboutShowroom({
   activeFrame = 0,
 }) {
   const { language, t } = useLanguage();
-  const [photos, setPhotos] = useState(DEFAULT_SHOWROOM_PHOTOS);
-  const activeUrlsRef = useRef([null, null, null, null]);
-
-  const handleSelectFile = (index, file) => {
-    const objectUrl = URL.createObjectURL(file);
-    const prevUrl = activeUrlsRef.current[index];
-    if (prevUrl) {
-      URL.revokeObjectURL(prevUrl);
-    }
-    activeUrlsRef.current[index] = objectUrl;
-    setPhotos((prev) => {
-      const next = [...prev];
-      next[index] = objectUrl;
-      return next;
-    });
-  };
-
-  const handleClearPhoto = (index) => {
-    const prevUrl = activeUrlsRef.current[index];
-    if (prevUrl) {
-      URL.revokeObjectURL(prevUrl);
-      activeUrlsRef.current[index] = null;
-    }
-    setPhotos((prev) => {
-      const next = [...prev];
-      next[index] = null;
-      return next;
-    });
-  };
-
-  useEffect(() => {
-    const urlsRef = activeUrlsRef;
-    return () => {
-      urlsRef.current.forEach((url) => {
-        if (url) URL.revokeObjectURL(url);
-      });
-    };
-  }, []);
 
   return (
     <section
@@ -298,11 +185,8 @@ export default function AboutShowroom({
             key={idx}
             index={idx}
             label={frameLabel}
-            hoverLabel={t.aboutSection.hoverUpload}
-            previewUrl={photos[idx]}
+            imageSrc={SHOWROOM_PHOTOS[idx]}
             isHighlighted={idx === activeFrame}
-            onSelectFile={handleSelectFile}
-            onClear={handleClearPhoto}
             frameRef={(el) => {
               if (frameRefs) frameRefs.current[idx] = el;
             }}
