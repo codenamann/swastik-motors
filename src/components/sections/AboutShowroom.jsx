@@ -7,10 +7,10 @@ import { useLanguage } from "@/context/LanguageContext";
 const METRIC_ICONS = [Star, Wrench, MapPin];
 
 const SHOWROOM_PHOTOS = [
-  "/images/showroom/showroom-2.jpg",
-  "/images/showroom/showroom-1.jpg",
-  "/images/showroom/showroom-3.jpg",
-  "/images/showroom/showroom-4.jpg",
+  "/images/showroom/showroom-2.webp",
+  "/images/showroom/showroom-1.webp",
+  "/images/showroom/showroom-3.webp",
+  "/images/showroom/showroom-4.webp",
 ];
 
 /**

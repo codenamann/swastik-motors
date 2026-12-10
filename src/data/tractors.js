@@ -1,6 +1,6 @@
 /**
  * 5-Model Mahindra Tractors Lineup for Swastik Motors, Satna.
- * All images reside under public/images/tractors/ as transparent RGBA PNGs.
+ * All images reside under public/images/tractors/ as optimized RGBA WebP assets.
  */
 export const tractors = [
   {
@@ -13,7 +13,7 @@ export const tractors = [
     cylinders: "4 CYL",
     lift: "2200 KG LIFT",
     specs: "57 HP • 4 CYL • 2200 KG LIFT",
-    image: "/images/tractors/arjun-novo-605.png",
+    image: "/images/tractors/arjun-novo-605.webp",
   },
   {
     id: "yuvo-tech-575",
@@ -25,7 +25,7 @@ export const tractors = [
     cylinders: "4 CYL",
     lift: "1700 KG LIFT",
     specs: "45 HP • 4 CYL • 1700 KG LIFT",
-    image: "/images/tractors/yuvo-tech-575.png",
+    image: "/images/tractors/yuvo-tech-575.webp",
   },
   {
     id: "575-di-xp-plus",
@@ -37,7 +37,7 @@ export const tractors = [
     cylinders: "4 CYL",
     lift: "1500 KG LIFT",
     specs: "47 HP • 4 CYL • 1500 KG LIFT",
-    image: "/images/tractors/575-di-xp-plus.png",
+    image: "/images/tractors/575-di-xp-plus.webp",
   },
   {
     id: "275-di-xp-plus",
@@ -49,7 +49,7 @@ export const tractors = [
     cylinders: "3 CYL",
     lift: "1500 KG LIFT",
     specs: "37 HP • 3 CYL • 1500 KG LIFT",
-    image: "/images/tractors/275-di-xp-plus.png",
+    image: "/images/tractors/275-di-xp-plus.webp",
   },
   {
     id: "jivo-245-4wd",
@@ -61,7 +61,7 @@ export const tractors = [
     cylinders: "2 CYL",
     lift: "750 KG LIFT",
     specs: "24 HP • 2 CYL • 750 KG LIFT",
-    image: "/images/tractors/jivo-245-4wd.png",
+    image: "/images/tractors/jivo-245-4wd.webp",
   },
 ];
 

@@ -453,11 +453,11 @@ export default function TractorDialShowcase({ onSelectTractor }) {
               <Image
                 src={tractor.image}
                 alt={tractor.name}
-                width={1969}
-                height={1795}
+                width={1100}
+                height={1010}
                 priority={index === 0}
-                quality={100}
-                unoptimized
+                quality={90}
+                sizes="(max-width: 768px) 220px, 340px"
                 className="relative z-10 h-full w-full select-none object-contain object-bottom drop-shadow-[0_18px_22px_rgba(0,0,0,0.92)]"
               />
             </div>

@@ -1,6 +1,6 @@
 /**
  * Heavy Mahindra Implements & Attachments catalog for Swastik Motors, Satna.
- * All images reside under public/images/implements/ as transparent RGBA PNGs.
+ * All images reside under public/images/implements/ as optimized RGBA WebP assets.
  */
 export const implementsData = [
   {
@@ -10,7 +10,7 @@ export const implementsData = [
     compatibleFilters: ["45-57"],
     specs: ["BORON STEEL BLADES", "MULTI-SPEED GEARBOX", "1.8M–2.2M WIDTH"],
     application: "Primary & Secondary Tillage",
-    image: "/images/implements/gyrovator-zlx+.png",
+    image: "/images/implements/gyrovator-zlx+.webp",
     layout: "featured",
   },
   {
@@ -20,7 +20,7 @@ export const implementsData = [
     compatibleFilters: ["45-57"],
     specs: ["HYDRAULIC TURNOVER", "DEEP FURROW BOTTOMS"],
     application: "Vindhya Black-Cotton Soil",
-    image: "/images/implements/Reversible-MB-Plough(45+ HP).png",
+    image: "/images/implements/Reversible-MB-Plough(45+ HP).webp",
     layout: "wide",
   },
   {
@@ -30,7 +30,7 @@ export const implementsData = [
     compatibleFilters: ["24-37"],
     specs: ["SPRING-LOADED FORGED TYNES"],
     application: "Seedbed Prep & Weed Control",
-    image: "/images/implements/9-Tyne-Cultivator-24-47-HP.png",
+    image: "/images/implements/9-Tyne-Cultivator-24-47-HP.webp",
     layout: "compact",
   },
   {
@@ -40,7 +40,7 @@ export const implementsData = [
     compatibleFilters: ["24-37", "45-57"],
     specs: ["SINGLE-AXLE HYDRAULIC LIFT"],
     application: "Harvest & Mandi Haulage",
-    image: "/images/implements/5-Ton-Tipping-Trailer-37-57-HP.png",
+    image: "/images/implements/5-Ton-Tipping-Trailer-37-57-HP.webp",
     layout: "compact",
   },
 ];

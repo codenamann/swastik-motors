@@ -452,11 +452,12 @@ export default function Hero({ canAnimate = false }) {
                 className="pointer-events-none absolute inset-x-0 top-[92%] h-[38%] overflow-hidden [mask-image:linear-gradient(to_bottom,black_0%,transparent_75%)]"
               >
                 <Image
-                  src="/images/hero-tractor-transparent2.png"
+                  src="/images/hero-tractor-transparent2.webp"
                   alt=""
                   width={1536}
                   height={1024}
-                  unoptimized
+                  quality={75}
+                  sizes="(max-width: 1024px) 92vw, 760px"
                   className="h-auto w-full object-contain scale-y-[-1] opacity-25 blur-[1.5px]"
                 />
               </div>
@@ -464,13 +465,13 @@ export default function Hero({ canAnimate = false }) {
               {/* Static lossless tractor cutout */}
               <div className="relative z-10 w-full">
                 <Image
-                  src="/images/hero-tractor-transparent2.png"
+                  src="/images/hero-tractor-transparent2.webp"
                   alt={t.hero.tractorAlt}
                   width={1536}
                   height={1024}
                   priority
-                  quality={100}
-                  unoptimized
+                  quality={90}
+                  sizes="(max-width: 1024px) 92vw, 760px"
                   className="h-auto w-full select-none object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.92)]"
                 />
               </div>
